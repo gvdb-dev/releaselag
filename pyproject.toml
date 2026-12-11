@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "releaselag"
+version = "0.1.0"
+description = "When was this US macro number actually public? Release dates for COT, FINRA short interest and margin debt, official release clocks, and a field guide to the traps in free macro data."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "gvdb" }]
+requires-python = ">=3.10"
+dependencies = ["tzdata; sys_platform == 'win32'"]
+keywords = [
+    "macro", "macroeconomics", "point-in-time", "look-ahead-bias", "backtesting", "release-calendar", "cot",
+    "commitments-of-traders", "cftc", "finra", "short-interest", "margin-debt", "fred", "economic-data", "quant",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/gvdb-dev/releaselag"
+Issues = "https://github.com/gvdb-dev/releaselag/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/releaselag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
