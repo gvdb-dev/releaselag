@@ -8,4 +8,4 @@ class UnsupportedDate(ValueError):
 from . import clock, cot, finra, holidays  # noqa: E402
 
 __all__ = ["UnsupportedDate", "clock", "cot", "finra", "holidays"]
-__version__ = "0.1.0"
+__version__ = "0.1.1"

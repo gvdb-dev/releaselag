@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "releaselag"
-version = "0.1.0"
+version = "0.1.1"
 description = "When was this US macro number actually public? Release dates for COT, FINRA short interest and margin debt, official release clocks, and a field guide to the traps in free macro data."
 readme = "README.md"
 license = "Apache-2.0"

@@ -5,7 +5,7 @@ When was this US macro number actually public?
 Most free macro data is dated by the period it describes, not by the day it came out. Join on that date and your backtest knows things early. `releaselag` gives you the real release dates, and a guide to what goes wrong with each source.
 
 ```bash
-pip install git+https://github.com/gvdb-dev/releaselag
+pip install releaselag
 ```
 
 ```python
@@ -21,31 +21,31 @@ No data downloads, no API keys, and no dependencies (on Windows it installs `tzd
 
 ## The guide
 
-Each page says where to get the data, when it is released, what the licence allows, what goes wrong and what to use instead. Dates, units, limits and terms were checked with the publishers on 11 December 2026. The practical tips come from running these feeds every day.
+Each page says where to get the data, when it is released, what the licence allows, what goes wrong and what to use instead. Dates, units, limits and terms were checked with the publishers on 11 December 2026, and COT again on 25 December. The practical tips come from running these feeds every day.
 
 | Source | The one thing to know |
 |---|---|
-| [CFTC Commitments of Traders](docs/sources/cot.md) | Public three federal business days after its date, and weeks late after a shutdown. Going twice weekly |
-| [FINRA short interest](docs/sources/finra-short-interest.md) | Seven exchange business days after settlement. A fixed 11-day lag looks ahead |
-| [FINRA margin debt](docs/sources/finra-margin-debt.md) | Labelled by month, published weeks later |
-| [Treasury auctions](docs/sources/treasury-auctions.md) | The Fiscal Data copy stopped in October 2026 and still answers 200 |
-| [ICE BofA spreads on FRED](docs/sources/ice-bofa-spreads.md) | Only three years of history since April 2026 |
-| [Fed balance sheet, Treasury account, reverse repo](docs/sources/net-liquidity.md) | Two are in millions, one is in billions |
-| [ISM PMI](docs/sources/ism-pmi.md) | No longer on FRED |
-| [The FRED API](docs/sources/fred-api.md) | 120 requests a minute, and failures that look like success |
-| [FRED vintages](docs/sources/fred-vintages.md) | The default is today's revised version of the past |
-| [FRED series that are easy to mix up](docs/sources/fred-series-ids.md) | Quits level or quits rate, earnings or hours |
-| [Cboe VIX](docs/sources/cboe-vix.md) | Has rows for market holidays |
-| [Cboe SKEW](docs/sources/cboe-skew.md) | Free, current and hard to find |
-| [NAAIM exposure](docs/sources/naaim.md) | Three months behind unless you subscribe |
-| [CNN Fear and Greed](docs/sources/cnn-fear-greed.md) | Refuses scripts |
-| [Release times](docs/sources/release-clock.md) | Official times for 24 US releases |
+| [CFTC Commitments of Traders](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/cot.md) | Twice a week since 14 December 2026, and out two federal business days after its date. It was three before that |
+| [FINRA short interest](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/finra-short-interest.md) | Seven exchange business days after settlement. A fixed 11-day lag looks ahead |
+| [FINRA margin debt](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/finra-margin-debt.md) | Labelled by month, published weeks later |
+| [Treasury auctions](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/treasury-auctions.md) | The Fiscal Data copy stopped in October 2026 and still answers 200 |
+| [ICE BofA spreads on FRED](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/ice-bofa-spreads.md) | Only three years of history since April 2026 |
+| [Fed balance sheet, Treasury account, reverse repo](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/net-liquidity.md) | Two are in millions, one is in billions |
+| [ISM PMI](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/ism-pmi.md) | No longer on FRED |
+| [The FRED API](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/fred-api.md) | 120 requests a minute, and failures that look like success |
+| [FRED vintages](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/fred-vintages.md) | The default is today's revised version of the past |
+| [FRED series that are easy to mix up](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/fred-series-ids.md) | Quits level or quits rate, earnings or hours |
+| [Cboe VIX](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/cboe-vix.md) | Has rows for market holidays |
+| [Cboe SKEW](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/cboe-skew.md) | Free, current and hard to find |
+| [NAAIM exposure](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/naaim.md) | Three months behind unless you subscribe |
+| [CNN Fear and Greed](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/cnn-fear-greed.md) | Refuses scripts |
+| [Release times](https://github.com/gvdb-dev/releaselag/blob/main/docs/sources/release-clock.md) | Official times for 24 US releases |
 
 ## The module
 
 | Module | What it does |
 |---|---|
-| `cot` | Report dates, release dates, and the newest report that was public at a given moment. 2017 to 2026 |
+| `cot` | Report dates, release dates, and the newest report that was public at a given moment. 2017 to 2027 |
 | `finra` | The same for short interest (2020 to 2027) and a safe estimate for margin debt |
 | `clock` | Official New York release times, and correcting vendor calendars that drift |
 | `holidays` | Federal and exchange holidays, which are not the same |
@@ -57,7 +57,7 @@ Two rules run through it:
 
 ## How it was checked
 
-The tests compare the COT rule with CFTC's release schedules for 2017 to 2026 and with the date of every report CFTC published in that time. Short interest is compared with 128 settlement dates from FINRA's own schedules. The late reports of the 2025 shutdown and the 2023 ION incident use CFTC's published dates. For the 2018-19 shutdown CFTC gave the pattern, not the dates, so those are worked out from it.
+The tests compare the COT rule with CFTC's release schedules for 2017 to 2027 and with the date of every report CFTC published up to 21 December 2026. CFTC calls the 2027 schedule tentative. Short interest is compared with 128 settlement dates from FINRA's own schedules. The late reports of the 2025 shutdown and the 2023 ION incident use CFTC's published dates. For the 2018-19 shutdown CFTC gave the pattern, not the dates, so those are worked out from it.
 
 ## Related
 
@@ -75,4 +75,4 @@ This is a tool for working with data, not investment advice. It is not connected
 
 ## Licence
 
-Apache 2.0. If you redistribute it, keep the [NOTICE](NOTICE) file.
+Apache 2.0. If you redistribute it, keep the [NOTICE](https://github.com/gvdb-dev/releaselag/blob/main/NOTICE) file.
