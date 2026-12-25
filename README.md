@@ -63,6 +63,9 @@ The tests compare the COT rule with CFTC's release schedules for 2017 to 2026 an
 
 - [polygon-flatfiles](https://github.com/gvdb-dev/polygon-flatfiles): Polygon flat files to Parquet
 - [gexkit](https://github.com/gvdb-dev/gexkit): options gamma exposure and levels
+- [MarketBell](https://gvdb.dev/apps/marketbell/): a free Mac menu bar app that counts down to each market's open and close
+
+More open source from gvdb: [gvdb.dev/open-source](https://gvdb.dev/open-source/).
 
 ## Corrections
 
